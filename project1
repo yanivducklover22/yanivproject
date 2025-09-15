@@ -1,0 +1,21 @@
+from icrawler.builtin import GoogleImageCrawler
+import os
+
+def download_images(search_term, num_images=10):
+    # מקבל את הנתיב לשולחן העבודה של המשתמש
+    desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")
+    folder_name = os.path.join(desktop_path, search_term.replace(" ", "_"))
+
+    if not os.path.exists(folder_name):
+        os.makedirs(folder_name)
+        print(f"תיקייה נוצרה בשולחן העבודה: {folder_name}")
+    else:
+        print(f"תיקייה כבר קיימת בשולחן העבודה: {folder_name}")
+
+    crawler = GoogleImageCrawler(storage={'root_dir': folder_name})
+    crawler.crawl(keyword=search_term, max_num=num_images)
+    print(f"הורדת {num_images} תמונות עבור '{search_term}' הסתיימה.")
+
+if __name__ == '__main__':
+    term = input("הכנס מילות חיפוש לתמונות: ")
+    download_images(term)
